@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Necesidades">
+<title>Necesidades - Para Stacy</title>
+
+<!-- Icono para pantalla de inicio iPhone -->
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff758c'/%3E%3Cstop offset='100%25' stop-color='%23ff99ac'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M90 130c-10-9-40-30-40-55a30 30 0 0 1 60 0c0 25-30 46-40 55z' fill='%23fff' opacity='0.9'/%3E%3Ctext x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-family='Outfit, sans-serif' font-size='64' font-weight='700' fill='%23ff6a88'%3ES%3C/text%3E%3C/svg%3E">
+
+<!-- Manifest para que se vea como app -->
+<link rel="manifest" href="manifest.json">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@600;700&display=swap');
+  :root {
+    --pink-1: #ff758c; --pink-2: #ff7eb3; --pink-3: #ffb3d9; --peach: #ffd6c0;
+    --glass: rgba(255,255,255,0.32); --glass-border: rgba(255,255,255,0.4);
+  }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: radial-gradient(130% 130% at 50% -10%, var(--pink-3) 0%, var(--pink-2) 35%, var(--pink-1) 70%, var(--peach) 100%);
+    overscroll-behavior: none; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  }
+ .title-font { font-family: 'Caveat', cursive; }
+ .glass {
+    background: var(--glass); backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 50px rgba(255, 117, 140, 0.28), inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+ .screen { display: none; animation: slideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+ .screen.active { display: flex; }
+  @keyframes slideUp { from {opacity:0; transform: translateY(50px) scale(0.94);} to {opacity:1; transform: translateY(0) scale(1);} }
+  @keyframes float { 0%,100% {transform: translateY(0px) rotate(-2deg);} 50% {transform: translateY(-18px) rotate(3deg);} }
+ .heart { position: absolute; animation: float 7s ease-in-out infinite; filter: blur(0.8px) drop-shadow(0 0 10px rgba(255,255,255,0.4)); }
+ .btn-glow:hover, .btn-glow:active { box-shadow: 0 0 35px rgba(255, 126, 179, 0.7); transform: scale(1.03); }
+  canvas { touch-action: none; }
+ .safe-top { padding-top: env(safe-area-inset-top); }
+ .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+</style>
+</head>
+<body class="min-h-screen text-white relative overflow-hidden">
+
+<div class="heart text-7xl" style="left:8%;top:12%;">♡</div>
+<div class="heart text-5xl" style="left:82%;top:28%;animation-delay:1.8s;">♡</div>
+<div class="heart text-8xl" style="left:48%;top:75%;animation-delay:3.5s;">♡</div>
+
+<!-- PANTALLA INICIO -->
+<div id="home" class="screen active flex-col items-center justify-center h-screen px-6 safe-top safe-bottom">
+  <div class="glass rounded- p-10 sm:p-14 text-center shadow-2xl w-full max-w-sm mx-auto">
+    <div class="text-8xl mb-5">♡</div>
+    <h1 class="title-font text-6xl sm:text-7xl mb-4 text-pink-50 drop-shadow-lg break-words leading-tight">Necesidades</h1>
+    <p class="text-white/90 mb-2 text-lg sm:text-xl px-2">Un rinconcito solo para ti, Stacy</p>
+    <p class="text-white/70 text-sm mb-10 italic px-2">“Cada detalle está hecho con amor”</p>
+    <button onclick="showScreen('menu')" class="btn-glow bg-gradient-to-br from-pink-400 via-rose-400 to-pink-500 text-white font-semibold px-10 py-4 rounded- shadow-2xl transition-all duration-300 w-full">
+      Entrar con amor
+    </button>
+  </div>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="screen flex-col h-screen p-6 safe-top safe-bottom">
+  <h2 class="title-font text-5xl mb-8 text-center drop-shadow-lg">Tu Espacio</h2>
+  <div class="grid grid-cols-2 gap-5">
+    <button onclick="haptic(); showScreen('calc')" class="glass rounded- p-7 text-left hover:scale-105 active:scale-95 transition-all">
+      <div class="text-5xl mb-3">🧮</div><div class="font-semibold text-lg">Calculadora</div>
+    </button>
+    <button onclick="haptic(); showScreen('notes')" class="glass rounded- p-7 text-left hover:scale-105 active:scale-95 transition-all">
+      <div class="text-5xl mb-3">💌</div><div class="font-semibold text-lg">Notas</div>
+    </button>
+    <button onclick="haptic(); showScreen('draw')" class="glass rounded- p-7 text-left hover:scale-105 active:scale-95 transition-all">
+      <div class="text-5xl mb-3">🎨</div><div class="font-semibold text-lg">Dibujar</div>
+    </button>
+    <button onclick="haptic(); showScreen('calendar')" class="glass rounded- p-7 text-left hover:scale-105 active:scale-95 transition-all">
+      <div class="text-5xl mb-3">📅</div><div class="font-semibold text-lg">Calendario</div>
+    </button>
+    <button onclick="haptic(); showScreen('music')" class="glass rounded- p-7 text-left hover:scale-105 active:scale-95 transition-all col-span-2">
+      <div class="text-5xl mb-3">🎵</div><div class="font-semibold text-lg">Música</div>
+      <div class="text-xs text-white/60 mt-1">Elige tu playlist</div>
+    </button>
+  </div>
+  <button onclick="haptic(); showScreen('home')" class="mt-auto glass rounded- py-4 font-medium hover:bg-white/40 transition">Volver al inicio</button>
+</div>
+
+<!-- MUSICA -->
+<div id="music" class="screen flex-col h-screen p-6 safe-top safe-bottom">
+  <div class="flex items-center mb-8">
+    <button onclick="haptic(); showScreen('menu')" class="glass px-6 py-4 rounded- text-xl">←</button>
+    <h2 class="title-font text-4xl mx-auto">Música</h2>
+  </div>
+  <div class="glass rounded- p-8 text-center mb-6">
+    <div class="text-6xl mb-4">🎧</div>
+    <p class="text-white/80 mb-6">Elige dónde escuchar tu música. Se abrirá en tu app favorita.</p>
+  </div>
+  <div class="space-y-4">
+    <a href="https://music.youtube.com" target="_blank" rel="noopener" class="glass rounded- p-6 flex items-center gap-4 hover:scale-105 active:scale-95 transition-all">
+      <div class="text-4xl">▶️</div><div class="text-left"><div class="font-semibold text-xl">YouTube Music</div><div class="text-sm text-white/60">Playlists, mix personalizado</div></div>
+    </a>
+    <a href="https://open.spotify.com" target="_blank" rel="noopener" class="glass rounded- p-6 flex items-center gap-4 hover:scale-105 active:scale-95 transition-all">
+      <div class="text-4xl">🎶</div><div class="text-left"><div class="font-semibold text-xl">Spotify</div><div class="text-sm text-white/60">Tus playlists guardadas</div></div>
+    </a>
+    <a href="https://www.youtube.com" target="_blank" rel="noopener" class="glass rounded- p-6 flex items-center gap-4 hover:scale-105 active:scale-95 transition-all">
+      <div class="text-4xl">📺</div><div class="text-left"><div class="font-semibold text-xl">YouTube</div><div class="text-sm text-white/60">Videos, lofi, relajante</div></div>
+    </a>
+  </div>
+  <div class="glass rounded- p-4 mt-6 text-center text-sm text-white/70">💡 Tip: Pon la música, minimiza la app y vuelve a "Necesidades".</div>
+</div>
+
+<!-- CALCULADORA CIENTÍFICA -->
+<div id="calc" class="screen flex-col h-screen p-5 safe-top safe-bottom">
+  <div class="flex items-center mb-5">
+    <button onclick="haptic(); showScreen('menu')" class="glass px-6 py-4 rounded- text-xl">←</button>
+    <h2 class="title-font text-4xl mx-auto">Calculadora</h2>
+  </div>
+  <input id="calcDisplay" class="glass text-right text-4xl p-5 rounded- mb-4 text-pink-50 tracking-wider font-light" value="0" readonly>
+  <div id="calcGrid" class="grid grid-cols-5 gap-3 flex-1"></div>
+</div>
+
+<!-- NOTAS -->
+<div id="notes" class="screen flex-col h-screen p-6 safe-top safe-bottom">
+  <div class="flex items-center mb-6">
+    <button onclick="haptic(); showScreen('menu')" class="glass px-6 py-4 rounded- text-xl">←</button>
+    <h2 class="title-font text-4xl mx-auto">Notas</h2>
+    <button onclick="haptic(); newNote()" class="glass px-5 py-4 rounded- text-2xl">✨</button>
+  </div>
+  <div id="notesList" class="space-y-5 overflow-y-auto flex-1 pb-6"></div>
+</div>
+
+<!-- DIBUJAR -->
+<div id="draw" class="screen flex-col h-screen p-6 safe-top safe-bottom">
+  <div class="flex items-center mb-5">
+    <button onclick="haptic(); showScreen('menu')" class="glass px-6 py-4 rounded- text-xl">←</button>
+    <h2 class="title-font text-4xl mx-auto">Dibujar</h2>
+    <button onclick="haptic(); clearCanvas()" class="glass px-5 py-4 rounded- text-2xl">🗑️</button>
+  </div>
+  <div class="glass rounded- p-5 mb-5 flex-col gap-4">
+    <div class="flex items-center gap-3 overflow-x-auto">
+      <input type="color" id="colorPicker" value="#ff8fa3" class="w-12 h-12 rounded-3xl border-2 border-white/40">
+      <button onclick="haptic(); setTool('pen')" class="glass px-4 py-3 rounded-3xl text-xl">✏️</button>
+      <button onclick="haptic(); setTool('brush')" class="glass px-4 py-3 rounded-3xl text-xl">🖌️</button>
+      <button onclick="haptic(); setTool('heart')" class="glass px-4 py-3 rounded-3xl text-xl">♡</button>
+      <button onclick="haptic(); setTool('eraser')" class="glass px-4 py-3 rounded-3xl text-xl">🧽</button>
+    </div>
+    <div class="flex items-center gap-3 glass rounded-3xl p-3">
+      <span class="text-sm text-white/80 font-medium">Tamaño</span>
+      <button onclick="haptic(); changeSize(-3)" class="glass px-4 py-2 rounded-2xl text-xl font-bold">−</button>
+      <input type="range" id="sizePicker" min="1" max="80" value="10" class="flex-1 accent-pink-400 h-2" oninput="updateSizeText()">
+      <button onclick="haptic(); changeSize(3)" class="glass px-4 py-2 rounded-2xl text-xl font-bold">+</button>
+      <span id="sizeText" class="text-sm w-8 text-center font-semibold">10</span>
+    </div>
+  </div>
+  <canvas id="canvas" class="flex-1 glass rounded- w-full"></canvas>
+</div>
+
+<!-- CALENDARIO -->
+<div id="calendar" class="screen flex-col h-screen p-6 safe-top safe-bottom">
+  <div class="flex items-center mb-6">
+    <button onclick="haptic(); showScreen('menu')" class="glass px-6 py-4 rounded- text-xl">←</button>
+    <h2 class="title-font text-4xl mx-auto">Calendario</h2>
+  </div>
+  <div class="glass rounded- p-6 mb-6">
+    <input type="date" id="datePicker" class="w-full bg-white/20 p-4 rounded-3xl mb-4 text-white text-lg">
+    <input type="text" id="eventText" placeholder="Escribe un recuerdo especial..." class="w-full bg-white/20 p-4 rounded-3xl mb-4 placeholder-white/60 text-lg">
+    <button onclick="haptic(); addEvent()" class="w-full bg-gradient-to-br from-pink-400 to-rose-500 font-semibold py-4 rounded-3xl text-xl btn-glow">Guardar con amor</button>
+  </div>
+  <div id="eventsList" class="overflow-y-auto flex-1 space-y-4 pb-6"></div>
+</div>
+
+<script>
+let currentScreen = 'home';
+function haptic() { if(navigator.vibrate) navigator.vibrate(10); }
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  currentScreen = id;
+  if(id==='notes') loadNotes();
+  if(id==='calendar') loadEvents();
+  if(id==='draw') initCanvas();
+}
+
+// CALCULADORA CIENTÍFICA
+const calcDisplay = document.getElementById('calcDisplay');
+const buttons = [
+  'C','⌫','(',')','%',
+  'sin','cos','tan','log','ln',
+  'x^y','√','x²','x!','π',
+  '7','8','9','/','e',
+  '4','5','6','*','.',
+  '1','2','3','-','0',
+  '=','+'
+];
+const calcGrid = document.getElementById('calcGrid');
+
+buttons.forEach(b => {
+  let btn = document.createElement('button');
+  btn.textContent = b;
+  btn.className = 'glass rounded-2xl text-lg font-medium hover:bg-white/40 active:scale-90 transition-all duration-150 shadow-lg';
+  btn.onclick = () => { haptic(); calcPress(b); };
+  calcGrid.appendChild(btn);
+});
+
+function calcPress(val) {
+  if(val==='C') calcDisplay.value='0';
+  else if(val==='⌫') calcDisplay.value = calcDisplay.value.slice(0,-1) || '0';
+  else if(val==='=') {
+    try {
+      let expr = calcDisplay.value
+        .replace(/√/g,'Math.sqrt(')
+        .replace(/x²/g,'**2')
+        .replace(/x\^y/g,'**')
+        .replace(/x!/g,'factorial(')
+        .replace(/π/g,'Math.PI')
+        .replace(/e/g,'Math.E')
+        .replace(/sin/g,'Math.sin(')
+        .replace(/cos/g,'Math.cos(')
+        .replace(/tan/g,'Math.tan(')
+        .replace(/log/g,'Math.log10(')
+        .replace(/ln/g,'Math.log(')
+        .replace(/%/g,'/100');
+      
+      let openParens = (expr.match(/\(/g) || []).length;
+      let closeParens = (expr.match(/\)/g) || []).length;
+      expr += ')'.repeat(openParens - closeParens);
+      
+      calcDisplay.value = Math.round(eval(expr)*1000000)/1000000;
+    } catch { calcDisplay.value='Error'; }
+  } else {
+    if(calcDisplay.value==='0' && !'(/'.includes(val)) calcDisplay.value = val;
+    else calcDisplay.value += val;
+  }
+}
+
+function factorial(n) {
+  n = Math.floor(Number(n));
+  if(n < 0) return NaN;
+  if(n === 0 || n === 1) return 1;
+  let res = 1;
+  for(let i = 2; i <= n; i++) res *= i;
+  return res;
+}
+
+// NOTAS
+function newNote() {
+  let title = prompt("Título de tu nota, Stacy:");
+  if(!title) return;
+  let notes = JSON.parse(localStorage.getItem('stacyNotes')||'[]');
+  notes.unshift({title, text:'', id:Date.now()});
+  localStorage.setItem('stacyNotes', JSON.stringify(notes));
+  loadNotes();
+}
+function loadNotes() {
+  let notes = JSON.parse(localStorage.getItem('stacyNotes')||'[]');
+  document.getElementById('notesList').innerHTML = notes.map(n=>`
+    <div class="glass rounded- p-6 shadow-xl">
+      <div class="font-semibold mb-3 text-pink-100 text-lg">♡ ${n.title}</div>
+      <textarea onchange="saveNote(${n.id},this.value)" placeholder="Escribe lo que sientes aquí..." class="w-full bg-transparent text-base h-28 placeholder-white/50 leading-relaxed">${n.text}</textarea>
+      <button onclick="haptic(); deleteNote(${n.id})" class="text-sm text-rose-200 mt-3 hover:text-white">Borrar nota</button>
+    </div>`).join('');
+}
+function saveNote(id, text) {
+  let notes = JSON.parse(localStorage.getItem('stacyNotes')||'[]');
+  notes = notes.map(n=> n.id===id? {...n,text}:n);
+  localStorage.setItem('stacyNotes', JSON.stringify(notes));
+}
+function deleteNote(id) {
+  let notes = JSON.parse(localStorage.getItem('stacyNotes')||'[]').filter(n=>n.id!==id);
+  localStorage.setItem('stacyNotes', JSON.stringify(notes));
+  loadNotes();
+}
+
+// DIBUJAR
+let canvas, ctx, painting=false, tool='pen', size=10, color='#ff8fa3';
+function initCanvas() {
+  canvas = document.getElementById('canvas');
+  ctx = canvas.getContext('2d', {willReadFrequently: false});
+  const dpr = window.devicePixelRatio || 2;
+  canvas.width = canvas.clientWidth * dpr;
+  canvas.height = canvas.clientHeight * dpr;
+  ctx.scale(dpr,dpr);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.shadowBlur = 6;
+  canvas.onpointerdown = e=>{painting=true; draw(e);};
+  canvas.onpointerup = ()=>{painting=false; ctx.beginPath();};
+  canvas.onpointermove = e=>painting&&draw(e);
+}
+function draw(e) {
+  let rect = canvas.getBoundingClientRect();
+  let x = e.clientX - rect.left; let y = e.clientY - rect.top;
+  if(tool==='heart'){
+    ctx.fillStyle = color; ctx.shadowColor = color; ctx.beginPath();
+    ctx.moveTo(x,y); ctx.bezierCurveTo(x+size, y-size, x+size*2, y+size, x, y+size*2);
+    ctx.bezierCurveTo(x-size*2, y+size, x-size, y-size, x, y); ctx.fill();
+  } else {
+    ctx.strokeStyle = tool==='eraser'?'#fecfef':color; ctx.shadowColor = tool==='eraser'?'transparent':color;
+    ctx.lineWidth = size; ctx.lineTo(x,y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x,y);
+  }
+}
+function setTool(t){tool=t;color=document.getElementById('colorPicker').value;size=document.getElementById('sizePicker').value;}
+function clearCanvas(){ctx.clearRect(0,0,canvas.width,canvas.height);}
+function changeSize(amount) {
+  let picker = document.getElementById('sizePicker');
+  let newVal = Math.max(1, Math.min(80, parseInt(picker.value) + amount));
+  picker.value = newVal; size = newVal; updateSizeText();
+}
+function updateSizeText() {
+  size = document.getElementById('sizePicker').value;
+  document.getElementById('sizeText').textContent = size;
+}
+
+// CALENDARIO
+function addEvent() {
+  let date = document.getElementById('datePicker').value;
+  let text = document.getElementById('eventText').value;
+  if(!date||!text) return;
+  let events = JSON.parse(localStorage.getItem('stacyEvents')||'[]');
+  events.push({date,text,id:Date.now()});
+  localStorage.setItem('stacyEvents', JSON.stringify(events));
+  document.getElementById('eventText').value='';
+  loadEvents();
+}
+function loadEvents() {
+  let events = JSON.parse(localStorage.getItem('stacyEvents')||'[]');
+  events.sort((a,b)=>a.date.localeCompare(b.date));
+  document.getElementById('eventsList').innerHTML = events.map(e=>`
+    <div class="glass rounded- p-5 flex justify-between items-center shadow-xl">
+      <div><div class="text-sm text-white/70 mb-1">♡ ${e.date}</div><div class="text-pink-50 text-base">${e.text}</div></div>
+      <button onclick="haptic(); deleteEvent(${e.id})" class="text-rose-200 text-2xl hover:text-white">✕</button>
+    </div>`).join('');
+}
+function deleteEvent(id){
+  let events = JSON.parse(localStorage.getItem('stacyEvents')||'[]').filter(e=>e.id!==id);
+  localStorage.setItem('stacyEvents', JSON.stringify(events));
+  loadEvents();
+}
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Necesidades">
+<title>Necesidades - Para Stacy</title>
+
+<!-- Icono para pantalla de inicio iPhone -->
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff758c'/%3E%3Cstop offset='100%25' stop-color='%23ff99ac'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M90 130c-10-9-40-30-40-55a30 30 0 0 1 60 0c0 25-30 46-40 55z' fill='%23fff' opacity='0.9'/%3E%3Ctext x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-family='Outfit, sans-serif' font-size='64' font-weight='700' fill='%23ff6a88'%3ES%3C/text%3E%3C/svg%3E">
+
+<!-- Manifest para que se vea como app -->
+<link rel="manifest" href="manifest.json">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@600;700&display=swap');
+  :root {
+    --pink-1: #ff758c; --pink-2: #ff7eb3; --pink-3: #ffb3d9; --peach: #ffd6c0;
+    --glass: rgba(255,255,255,0.32); --glass-border: rgba(255,255,255,0.4);
+  }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: radial-gradient(130% 130% at 50% -10%, var(--pink-3) 0%, var(--pink-2) 35%, var(--pink-1) 70%, var(--peach) 100%);
+    overscroll-behavior: none; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  }
+ .title-font { font-family: 'Caveat', cursive; }
+ .glass {
+    background: var(--glass); backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 50px rgba(255, 117, 140, 0.28), inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+ .screen { display: none; animation: slideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+ .screen.active { display: flex; }
+  @keyframes slideUp { from {opacity:0; transform: translateY(50px) scale(0.94);} to {opacity:1; transform: translateY(0) scale(1);} }
+  @keyframes float { 0%,100% {transform: translateY(0px) rotate(-2deg);} 50% {transform: translateY(-18px) rotate(3deg);} }
+ .heart { position: absolute; animation: float 7s ease-in-out infinite; filter: blur(0.8px) drop-shadow(0 0 10px rgba(255,255,255,0.4)); }
+ .btn-glow:hover, .btn-glow:active { box-shadow: 0 0 35px rgba(255, 126, 179, 0.7); transform: scale(1.03); }
+  canvas { touch-action: none; }
+ .safe-top { padding-top: env(safe-area-inset-top); }
+ .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+</style>
+</head>
+<body class="min-h-screen text-white relative overflow-hidden">
+
+<div class="heart text-7xl" style="left:8%;top:12%;">♡</div>
+<div class="heart text-5xl" style="left:82%;top:28%;animation-delay:1.8s;">♡</div>
+<div class="heart text-8xl" style="left:48%;top:75%;animation-delay:3.5s;">♡</div>
+
+<!-- PANTALLA INICIO -->
+<div id="home" class="screen active flex-col items-center justify-center h-screen px-6 safe-top safe-bottom">
+  <div class="glass rounded- p-10 sm:p-14 text-center shadow-2xl w-full max-w-sm mx-auto">
+    <div class="text-8xl mb-5">♡</div>
+    <h1 class="title-font text-6xl sm:text-7xl mb-4 text-pink-50 drop-shadow-lg break-words leading-tight">Necesidades</h1>
+    <p class="text-white/90 mb-2 text-lg sm:text-xl px-2">Un rinconcito solo para ti, Stacy</p>
+    <p class="text-white/70 text-sm mb-10 italic px-2">“Cada detalle está hecho con amor”</p>
+    <button onclick="showScreen('menu')" class="btn-glow bg-gradient-to-br from-pink-400 via-rose-400 to-pink-500 text-white font-semibold px-10 py-4 rounded- shadow-2xl transition-all duration-300 w-full">
+      Entrar con amor
+    </button>
+  </div>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="screen flex-col h-screen p-6 safe-top safe-bottom">
+  <h2 class="title-font text-5xl mb-8 text-center drop-shadow-lg">Tu Espacio</h2>
+  <div class="grid grid-cols-2 gap-5">
+    <button onclick="haptic(); showScreen('calc')" class="glass rounded- p-7 text-left hover:scale-105 active:scale-95 transition-all">
+      <div class="text-5xl mb-3">🧮</div><div class="font-semibold text-lg">Calculadora</div>
+    </button>
+    <button onclick="haptic(); showScreen('notes')" class="glass rounded- p-7 text-left hover:scale-105 active:scale-95 transition-all">
+      <div class="text-5xl mb-3">💌</div><div class="font-semibold text-lg">Notas</div>
+    </button>
+    <button onclick="haptic(); showScreen('draw')" class="glass rounded- p-7 text-left hover:scale-105 active:scale-95 transition-all">
+      <div class="text-5xl mb-3">🎨</div><div class="font-semibold text-lg">Dibujar</div>
+    </button>
+    <button onclick="haptic(); showScreen('calendar')" class="glass rounded- p-7 text-left hover:scale-105 active:scale-95 transition-all">
+      <div class="text-5xl mb-3">📅</div><div class="font-semibold text-lg">Calendario</div>
+    </button>
+    <button onclick="haptic(); showScreen('music')" class="glass rounded- p-7 text-left hover:scale-105 active:scale-95 transition-all col-span-2">
+      <div class="text-5xl mb-3">🎵</div><div class="font-semibold text-lg">Música</div>
+      <div class="text-xs text-white/60 mt-1">Elige tu playlist</div>
+    </button>
+  </div>
+  <button onclick="haptic(); showScreen('home')" class="mt-auto glass rounded- py-4 font-medium hover:bg-white/40 transition">Volver al inicio</button>
+</div>
+
+<!-- MUSICA -->
+<div id="music" class="screen flex-col h-screen p-6 safe-top safe-bottom">
+  <div class="flex items-center mb-8">
+    <button onclick="haptic(); showScreen('menu')" class="glass px-6 py-4 rounded- text-xl">←</button>
+    <h2 class="title-font text-4xl mx-auto">Música</h2>
+  </div>
+  <div class="glass rounded- p-8 text-center mb-6">
+    <div class="text-6xl mb-4">🎧</div>
+    <p class="text-white/80 mb-6">Elige dónde escuchar tu música. Se abrirá en tu app favorita.</p>
+  </div>
+  <div class="space-y-4">
+    <a href="https://music.youtube.com" target="_blank" rel="noopener" class="glass rounded- p-6 flex items-center gap-4 hover:scale-105 active:scale-95 transition-all">
+      <div class="text-4xl">▶️</div><div class="text-left"><div class="font-semibold text-xl">YouTube Music</div><div class="text-sm text-white/60">Playlists, mix personalizado</div></div>
+    </a>
+    <a href="https://open.spotify.com" target="_blank" rel="noopener" class="glass rounded- p-6 flex items-center gap-4 hover:scale-105 active:scale-95 transition-all">
+      <div class="text-4xl">🎶</div><div class="text-left"><div class="font-semibold text-xl">Spotify</div><div class="text-sm text-white/60">Tus playlists guardadas</div></div>
+    </a>
+    <a href="https://www.youtube.com" target="_blank" rel="noopener" class="glass rounded- p-6 flex items-center gap-4 hover:scale-105 active:scale-95 transition-all">
+      <div class="text-4xl">📺</div><div class="text-left"><div class="font-semibold text-xl">YouTube</div><div class="text-sm text-white/60">Videos, lofi, relajante</div></div>
+    </a>
+  </div>
+  <div class="glass rounded- p-4 mt-6 text-center text-sm text-white/70">💡 Tip: Pon la música, minimiza la app y vuelve a "Necesidades".</div>
+</div>
+
+<!-- CALCULADORA CIENTÍFICA -->
+<div id="calc" class="screen flex-col h-screen p-5 safe-top safe-bottom">
+  <div class="flex items-center mb-5">
+    <button onclick="haptic(); showScreen('menu')" class="glass px-6 py-4 rounded- text-xl">←</button>
+    <h2 class="title-font text-4xl mx-auto">Calculadora</h2>
+  </div>
+  <input id="calcDisplay" class="glass text-right text-4xl p-5 rounded- mb-4 text-pink-50 tracking-wider font-light" value="0" readonly>
+  <div id="calcGrid" class="grid grid-cols-5 gap-3 flex-1"></div>
+</div>
+
+<!-- NOTAS -->
+<div id="notes" class="screen flex-col h-screen p-6 safe-top safe-bottom">
+  <div class="flex items-center mb-6">
+    <button onclick="haptic(); showScreen('menu')" class="glass px-6 py-4 rounded- text-xl">←</button>
+    <h2 class="title-font text-4xl mx-auto">Notas</h2>
+    <button onclick="haptic(); newNote()" class="glass px-5 py-4 rounded- text-2xl">✨</button>
+  </div>
+  <div id="notesList" class="space-y-5 overflow-y-auto flex-1 pb-6"></div>
+</div>
+
+<!-- DIBUJAR -->
+<div id="draw" class="screen flex-col h-screen p-6 safe-top safe-bottom">
+  <div class="flex items-center mb-5">
+    <button onclick="haptic(); showScreen('menu')" class="glass px-6 py-4 rounded- text-xl">←</button>
+    <h2 class="title-font text-4xl mx-auto">Dibujar</h2>
+    <button onclick="haptic(); clearCanvas()" class="glass px-5 py-4 rounded- text-2xl">🗑️</button>
+  </div>
+  <div class="glass rounded- p-5 mb-5 flex-col gap-4">
+    <div class="flex items-center gap-3 overflow-x-auto">
+      <input type="color" id="colorPicker" value="#ff8fa3" class="w-12 h-12 rounded-3xl border-2 border-white/40">
+      <button onclick="haptic(); setTool('pen')" class="glass px-4 py-3 rounded-3xl text-xl">✏️</button>
+      <button onclick="haptic(); setTool('brush')" class="glass px-4 py-3 rounded-3xl text-xl">🖌️</button>
+      <button onclick="haptic(); setTool('heart')" class="glass px-4 py-3 rounded-3xl text-xl">♡</button>
+      <button onclick="haptic(); setTool('eraser')" class="glass px-4 py-3 rounded-3xl text-xl">🧽</button>
+    </div>
+    <div class="flex items-center gap-3 glass rounded-3xl p-3">
+      <span class="text-sm text-white/80 font-medium">Tamaño</span>
+      <button onclick="haptic(); changeSize(-3)" class="glass px-4 py-2 rounded-2xl text-xl font-bold">−</button>
+      <input type="range" id="sizePicker" min="1" max="80" value="10" class="flex-1 accent-pink-400 h-2" oninput="updateSizeText()">
+      <button onclick="haptic(); changeSize(3)" class="glass px-4 py-2 rounded-2xl text-xl font-bold">+</button>
+      <span id="sizeText" class="text-sm w-8 text-center font-semibold">10</span>
+    </div>
+  </div>
+  <canvas id="canvas" class="flex-1 glass rounded- w-full"></canvas>
+</div>
+
+<!-- CALENDARIO -->
+<div id="calendar" class="screen flex-col h-screen p-6 safe-top safe-bottom">
+  <div class="flex items-center mb-6">
+    <button onclick="haptic(); showScreen('menu')" class="glass px-6 py-4 rounded- text-xl">←</button>
+    <h2 class="title-font text-4xl mx-auto">Calendario</h2>
+  </div>
+  <div class="glass rounded- p-6 mb-6">
+    <input type="date" id="datePicker" class="w-full bg-white/20 p-4 rounded-3xl mb-4 text-white text-lg">
+    <input type="text" id="eventText" placeholder="Escribe un recuerdo especial..." class="w-full bg-white/20 p-4 rounded-3xl mb-4 placeholder-white/60 text-lg">
+    <button onclick="haptic(); addEvent()" class="w-full bg-gradient-to-br from-pink-400 to-rose-500 font-semibold py-4 rounded-3xl text-xl btn-glow">Guardar con amor</button>
+  </div>
+  <div id="eventsList" class="overflow-y-auto flex-1 space-y-4 pb-6"></div>
+</div>
+
+<script>
+let currentScreen = 'home';
+function haptic() { if(navigator.vibrate) navigator.vibrate(10); }
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  currentScreen = id;
+  if(id==='notes') loadNotes();
+  if(id==='calendar') loadEvents();
+  if(id==='draw') initCanvas();
+}
+
+// CALCULADORA CIENTÍFICA
+const calcDisplay = document.getElementById('calcDisplay');
+const buttons = [
+  'C','⌫','(',')','%',
+  'sin','cos','tan','log','ln',
+  'x^y','√','x²','x!','π',
+  '7','8','9','/','e',
+  '4','5','6','*','.',
+  '1','2','3','-','0',
+  '=','+'
+];
+const calcGrid = document.getElementById('calcGrid');
+
+buttons.forEach(b => {
+  let btn = document.createElement('button');
+  btn.textContent = b;
+  btn.className = 'glass rounded-2xl text-lg font-medium hover:bg-white/40 active:scale-90 transition-all duration-150 shadow-lg';
+  btn.onclick = () => { haptic(); calcPress(b); };
+  calcGrid.appendChild(btn);
+});
+
+function calcPress(val) {
+  if(val==='C') calcDisplay.value='0';
+  else if(val==='⌫') calcDisplay.value = calcDisplay.value.slice(0,-1) || '0';
+  else if(val==='=') {
+    try {
+      let expr = calcDisplay.value
+        .replace(/√/g,'Math.sqrt(')
+        .replace(/x²/g,'**2')
+        .replace(/x\^y/g,'**')
+        .replace(/x!/g,'factorial(')
+        .replace(/π/g,'Math.PI')
+        .replace(/e/g,'Math.E')
+        .replace(/sin/g,'Math.sin(')
+        .replace(/cos/g,'Math.cos(')
+        .replace(/tan/g,'Math.tan(')
+        .replace(/log/g,'Math.log10(')
+        .replace(/ln/g,'Math.log(')
+        .replace(/%/g,'/100');
+      
+      let openParens = (expr.match(/\(/g) || []).length;
+      let closeParens = (expr.match(/\)/g) || []).length;
+      expr += ')'.repeat(openParens - closeParens);
+      
+      calcDisplay.value = Math.round(eval(expr)*1000000)/1000000;
+    } catch { calcDisplay.value='Error'; }
+  } else {
+    if(calcDisplay.value==='0' && !'(/'.includes(val)) calcDisplay.value = val;
+    else calcDisplay.value += val;
+  }
+}
+
+function factorial(n) {
+  n = Math.floor(Number(n));
+  if(n < 0) return NaN;
+  if(n === 0 || n === 1) return 1;
+  let res = 1;
+  for(let i = 2; i <= n; i++) res *= i;
+  return res;
+}
+
+// NOTAS
+function newNote() {
+  let title = prompt("Título de tu nota, Stacy:");
+  if(!title) return;
+  let notes = JSON.parse(localStorage.getItem('stacyNotes')||'[]');
+  notes.unshift({title, text:'', id:Date.now()});
+  localStorage.setItem('stacyNotes', JSON.stringify(notes));
+  loadNotes();
+}
+function loadNotes() {
+  let notes = JSON.parse(localStorage.getItem('stacyNotes')||'[]');
+  document.getElementById('notesList').innerHTML = notes.map(n=>`
+    <div class="glass rounded- p-6 shadow-xl">
+      <div class="font-semibold mb-3 text-pink-100 text-lg">♡ ${n.title}</div>
+      <textarea onchange="saveNote(${n.id},this.value)" placeholder="Escribe lo que sientes aquí..." class="w-full bg-transparent text-base h-28 placeholder-white/50 leading-relaxed">${n.text}</textarea>
+      <button onclick="haptic(); deleteNote(${n.id})" class="text-sm text-rose-200 mt-3 hover:text-white">Borrar nota</button>
+    </div>`).join('');
+}
+function saveNote(id, text) {
+  let notes = JSON.parse(localStorage.getItem('stacyNotes')||'[]');
+  notes = notes.map(n=> n.id===id? {...n,text}:n);
+  localStorage.setItem('stacyNotes', JSON.stringify(notes));
+}
+function deleteNote(id) {
+  let notes = JSON.parse(localStorage.getItem('stacyNotes')||'[]').filter(n=>n.id!==id);
+  localStorage.setItem('stacyNotes', JSON.stringify(notes));
+  loadNotes();
+}
+
+// DIBUJAR
+let canvas, ctx, painting=false, tool='pen', size=10, color='#ff8fa3';
+function initCanvas() {
+  canvas = document.getElementById('canvas');
+  ctx = canvas.getContext('2d', {willReadFrequently: false});
+  const dpr = window.devicePixelRatio || 2;
+  canvas.width = canvas.clientWidth * dpr;
+  canvas.height = canvas.clientHeight * dpr;
+  ctx.scale(dpr,dpr);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.shadowBlur = 6;
+  canvas.onpointerdown = e=>{painting=true; draw(e);};
+  canvas.onpointerup = ()=>{painting=false; ctx.beginPath();};
+  canvas.onpointermove = e=>painting&&draw(e);
+}
+function draw(e) {
+  let rect = canvas.getBoundingClientRect();
+  let x = e.clientX - rect.left; let y = e.clientY - rect.top;
+  if(tool==='heart'){
+    ctx.fillStyle = color; ctx.shadowColor = color; ctx.beginPath();
+    ctx.moveTo(x,y); ctx.bezierCurveTo(x+size, y-size, x+size*2, y+size, x, y+size*2);
+    ctx.bezierCurveTo(x-size*2, y+size, x-size, y-size, x, y); ctx.fill();
+  } else {
+    ctx.strokeStyle = tool==='eraser'?'#fecfef':color; ctx.shadowColor = tool==='eraser'?'transparent':color;
+    ctx.lineWidth = size; ctx.lineTo(x,y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x,y);
+  }
+}
+function setTool(t){tool=t;color=document.getElementById('colorPicker').value;size=document.getElementById('sizePicker').value;}
+function clearCanvas(){ctx.clearRect(0,0,canvas.width,canvas.height);}
+function changeSize(amount) {
+  let picker = document.getElementById('sizePicker');
+  let newVal = Math.max(1, Math.min(80, parseInt(picker.value) + amount));
+  picker.value = newVal; size = newVal; updateSizeText();
+}
+function updateSizeText() {
+  size = document.getElementById('sizePicker').value;
+  document.getElementById('sizeText').textContent = size;
+}
+
+// CALENDARIO
+function addEvent() {
+  let date = document.getElementById('datePicker').value;
+  let text = document.getElementById('eventText').value;
+  if(!date||!text) return;
+  let events = JSON.parse(localStorage.getItem('stacyEvents')||'[]');
+  events.push({date,text,id:Date.now()});
+  localStorage.setItem('stacyEvents', JSON.stringify(events));
+  document.getElementById('eventText').value='';
+  loadEvents();
+}
+function loadEvents() {
+  let events = JSON.parse(localStorage.getItem('stacyEvents')||'[]');
+  events.sort((a,b)=>a.date.localeCompare(b.date));
+  document.getElementById('eventsList').innerHTML = events.map(e=>`
+    <div class="glass rounded- p-5 flex justify-between items-center shadow-xl">
+      <div><div class="text-sm text-white/70 mb-1">♡ ${e.date}</div><div class="text-pink-50 text-base">${e.text}</div></div>
+      <button onclick="haptic(); deleteEvent(${e.id})" class="text-rose-200 text-2xl hover:text-white">✕</button>
+    </div>`).join('');
+}
+function deleteEvent(id){
+  let events = JSON.parse(localStorage.getItem('stacyEvents')||'[]').filter(e=>e.id!==id);
+  localStorage.setItem('stacyEvents', JSON.stringify(events));
+  loadEvents();
+}
+</script>
+</body>
+</html>
